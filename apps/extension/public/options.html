@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lucid settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__head">
+        <h1>Lucid</h1>
+        <p class="lede">
+          A visual activity agent for your own browsing. It periodically describes
+          your active tab and files the description into a database you run.
+        </p>
+      </header>
+
+      <!-- Transparency first: this section is above the settings on purpose. -->
+      <section class="card card--plain">
+        <h2>What this records</h2>
+        <ul class="facts">
+          <li>
+            <strong>Screenshots of your active tab</strong>, taken on a timer while
+            recording is on. They are downscaled, sent to your server for analysis,
+            and — unless you turn on screenshot retention server-side — discarded
+            once the description is written.
+          </li>
+          <li>
+            <strong>Page URLs and titles</strong>, with credential-shaped query
+            parameters masked before they leave the browser.
+          </li>
+          <li>
+            <strong>How long each tab was in the foreground.</strong>
+          </li>
+        </ul>
+
+        <h2>What it never records</h2>
+        <ul class="facts">
+          <li>Incognito windows — the extension is not permitted to run in them.</li>
+          <li>
+            Anything that is not an <code>http</code> or <code>https</code> page: no
+            <code>chrome://</code> pages, local files, or other extensions.
+          </li>
+          <li>Sites on the blocklist below, including the built-in list of identity providers and password managers.</li>
+          <li>Keystrokes, form contents, or clipboard data. There is no content script; nothing is injected into the pages you visit.</li>
+        </ul>
+      </section>
+
+      <form class="card" id="settingsForm">
+        <h2>Server</h2>
+
+        <label class="field">
+          <span class="field__label">Server URL</span>
+          <input class="field__input" id="serverUrl" type="url" placeholder="http://localhost:8787" required />
+          <span class="field__hint">Where the Lucid server is running.</span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Agent key</span>
+          <input class="field__input" id="agentKey" type="password" autocomplete="off" required />
+          <span class="field__hint">
+            Must match <code>AGENT_API_KEY</code> in the server's environment. Stored
+            locally on this machine only — never synced through your Google account.
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Dashboard URL</span>
+          <input class="field__input" id="dashboardUrl" type="url" placeholder="http://localhost:5173" />
+        </label>
+
+        <div class="row">
+          <button class="btn" id="testConnection" type="button">Test connection</button>
+          <span class="status" id="connectionStatus"></span>
+        </div>
+
+        <h2>Capture</h2>
+
+        <label class="field">
+          <span class="field__label">Capture every</span>
+          <input class="field__input field__input--short" id="captureIntervalSeconds" type="number" min="30" max="3600" step="10" />
+          <span class="field__hint">
+            Seconds between screenshots. Minimum 30 — Chrome will not wake the
+            extension more often than that. Lower values cost proportionally more in
+            model usage.
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Treat me as idle after</span>
+          <input class="field__input field__input--short" id="idleThresholdSeconds" type="number" min="15" max="1800" step="15" />
+          <span class="field__hint">Seconds without input. Nothing is captured while idle.</span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Downscale screenshots to</span>
+          <input class="field__input field__input--short" id="maxImageWidth" type="number" min="320" max="2560" step="80" />
+          <span class="field__hint">Pixels wide. Smaller images cost fewer tokens; 1280 stays legible.</span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">JPEG quality</span>
+          <input class="field__input field__input--short" id="jpegQuality" type="number" min="20" max="95" step="5" />
+        </label>
+
+        <h2>Blocklist</h2>
+
+        <label class="field">
+          <span class="field__label">Never capture these hosts</span>
+          <textarea class="field__input" id="blockedHostPatterns" rows="6" spellcheck="false"></textarea>
+          <span class="field__hint">
+            One host per line. <code>*.example.com</code> matches subdomains and the
+            bare domain; <code>vault.*</code> matches any suffix. Identity providers
+            and password managers are always blocked and do not need listing.
+          </span>
+        </label>
+
+        <div class="row">
+          <button class="btn btn--primary" type="submit">Save settings</button>
+          <span class="status" id="saveStatus"></span>
+        </div>
+      </form>
+
+      <section class="card card--danger">
+        <h2>Delete everything</h2>
+        <p>
+          Clears the local upload queue and deletes every event this device has sent
+          from the server, including analyses and any stored screenshots. This cannot
+          be undone.
+        </p>
+        <div class="row">
+          <button class="btn btn--danger" id="deleteAll" type="button">Delete all my data</button>
+          <span class="status" id="deleteStatus"></span>
+        </div>
+      </section>
+
+      <footer class="page__foot">
+        <p>
+          Device ID <code id="deviceId">—</code>
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

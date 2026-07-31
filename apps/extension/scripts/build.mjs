@@ -20,6 +20,10 @@ for (const { size, bytes } of renderIcons()) {
 const ctx = await context({
   entryPoints: {
     background: 'src/background/index.ts',
+    // The CSS each page imports is emitted alongside as popup.css / options.css,
+    // which is what the HTML links to.
+    popup: 'src/popup/main.ts',
+    options: 'src/options/main.ts',
   },
   outdir,
   bundle: true,

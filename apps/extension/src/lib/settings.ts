@@ -8,6 +8,8 @@
 
 export interface Settings {
   serverUrl: string;
+  /** Where the popup's "Open dashboard" link points. */
+  dashboardUrl: string;
   agentKey: string;
   /**
    * The master switch. Defaults to **false**: installing the extension must not
@@ -27,6 +29,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   serverUrl: 'http://localhost:8787',
+  dashboardUrl: 'http://localhost:5173',
   agentKey: '',
   recording: false,
   pausedUntil: null,

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lucid</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="panel__head">
+        <h1 class="panel__title">Lucid</h1>
+        <span class="pill" id="statePill" data-state="off">Off</span>
+      </header>
+
+      <!-- Shown instead of the switch until a server URL and key are set. -->
+      <section class="notice notice--warn" id="setupNotice" hidden>
+        <p>Lucid needs a server address and agent key before it can record.</p>
+        <button class="btn btn--primary btn--block" id="openOptionsFromNotice" type="button">
+          Open settings
+        </button>
+      </section>
+
+      <section class="switch" id="switchRow">
+        <label class="switch__label" for="recordingToggle">
+          <span class="switch__title">Record my activity</span>
+          <span class="switch__hint" id="switchHint">Off — nothing is being captured</span>
+        </label>
+        <input class="switch__input" id="recordingToggle" type="checkbox" role="switch" />
+      </section>
+
+      <!-- Live disclosure of what the next capture would see. -->
+      <section class="disclosure" id="disclosure" hidden>
+        <h2 class="disclosure__title">Next capture</h2>
+        <p class="disclosure__row">
+          <span class="disclosure__key">Tab</span>
+          <span class="disclosure__value" id="currentHost">—</span>
+        </p>
+        <p class="disclosure__row">
+          <span class="disclosure__key">Every</span>
+          <span class="disclosure__value" id="interval">—</span>
+        </p>
+        <p class="disclosure__note" id="blockedNote" hidden>
+          This site is on your blocklist. It will not be captured.
+        </p>
+      </section>
+
+      <section class="pause" id="pauseRow" hidden>
+        <button class="btn" id="pause15" type="button">Pause 15 min</button>
+        <button class="btn" id="pause60" type="button">Pause 1 hour</button>
+        <button class="btn" id="resume" type="button" hidden>Resume now</button>
+      </section>
+
+      <dl class="stats">
+        <div class="stats__item">
+          <dt>Queued</dt>
+          <dd id="queued">0</dd>
+        </div>
+        <div class="stats__item">
+          <dt>Last capture</dt>
+          <dd id="lastCapture">never</dd>
+        </div>
+        <div class="stats__item">
+          <dt>Last upload</dt>
+          <dd id="lastUpload">never</dd>
+        </div>
+      </dl>
+
+      <p class="notice notice--error" id="errorRow" hidden></p>
+      <p class="notice notice--info" id="messageRow" hidden></p>
+
+      <footer class="panel__foot">
+        <button class="link" id="openDashboard" type="button">Dashboard</button>
+        <button class="link" id="flushNow" type="button">Upload now</button>
+        <button class="link" id="openOptions" type="button">Settings</button>
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
