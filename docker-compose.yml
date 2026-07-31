@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lucid-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lucid
+      POSTGRES_PASSWORD: lucid
+      POSTGRES_DB: lucid
+    ports:
+      - "5433:5432"
+    volumes:
+      - lucid-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lucid -d lucid"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  lucid-pgdata:

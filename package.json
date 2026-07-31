@@ -1,0 +1,29 @@
+{
+  "name": "lucid-visual-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Consent-first Visual AI agent: a Chrome extension that observes the user's own browsing, summarises the screen with Claude vision, and stores a searchable activity timeline.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @lucid/server && npm run build -w @lucid/extension && npm run build -w @lucid/dashboard",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run typecheck",
+    "dev:server": "npm run dev --workspace @lucid/server",
+    "dev:dashboard": "npm run dev --workspace @lucid/dashboard",
+    "dev:extension": "npm run dev --workspace @lucid/extension",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate --workspace @lucid/server"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
