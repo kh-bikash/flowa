@@ -14,7 +14,7 @@
     "db:migrate": "tsx src/db/migrate-cli.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.32.1",
+    "@anthropic-ai/sdk": "^0.115.0",
     "@lucid/shared": "*",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",

@@ -30,7 +30,10 @@ export const SKIP_REASONS = [
   'user_idle',
   'no_visible_change',
   'quota_exceeded',
+  /** The model's safety classifiers declined the request. */
   'refused_by_model',
+  /** The call failed, or the reply did not match the expected schema. */
+  'analysis_failed',
 ] as const;
 
 export const skipReasonSchema = z.enum(SKIP_REASONS);
