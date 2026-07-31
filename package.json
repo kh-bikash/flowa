@@ -21,7 +21,8 @@
     "dev:extension": "npm run dev --workspace @lucid/extension",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
-    "db:migrate": "npm run db:migrate --workspace @lucid/server"
+    "db:migrate": "npm run db:migrate --workspace @lucid/server",
+    "db:seed": "npm run db:seed --workspace @lucid/server"
   },
   "devDependencies": {
     "typescript": "^5.6.3"
