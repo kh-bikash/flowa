@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, test and build
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lucid
+          POSTGRES_PASSWORD: lucid
+          # The integration suite truncates every table between tests, so it gets a
+          # database of its own. In CI that is the only database there is.
+          POSTGRES_DB: lucid_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lucid -d lucid_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      TEST_DATABASE_URL: postgresql://lucid:lucid@localhost:5432/lucid_test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Without TEST_DATABASE_URL the server's integration suite skips itself, so
+      # fail loudly here rather than shipping a green run that tested nothing.
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload unpacked extension
+        uses: actions/upload-artifact@v4
+        with:
+          name: lucid-extension-unpacked
+          path: apps/extension/dist
+          if-no-files-found: error
