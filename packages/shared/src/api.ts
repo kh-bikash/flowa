@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { activityCategorySchema } from './categories.ts';
+import { MAX_EVENTS_PER_BATCH } from './constants.ts';
 import { activityEventSchema, activityEventTypeSchema, eventIdSchema, screenshotSchema, skipReasonSchema } from './events.ts';
 import { storedAnalysisSchema } from './analysis.ts';
 
@@ -11,8 +12,6 @@ const isoDateTime = z.string().datetime({ offset: true });
  * device id exists so one server can serve a laptop and a desktop.
  */
 export const deviceIdSchema = z.string().uuid();
-
-export const MAX_EVENTS_PER_BATCH = 200;
 
 export const ingestEventsRequestSchema = z.object({
   deviceId: deviceIdSchema,
@@ -151,6 +150,3 @@ export const apiErrorSchema = z.object({
   }),
 });
 export type ApiError = z.infer<typeof apiErrorSchema>;
-
-/** Header the extension authenticates with. */
-export const AGENT_KEY_HEADER = 'x-agent-key';

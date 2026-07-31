@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // WebWorker rather than DOM for the service worker's globals (OffscreenCanvas,
+    // createImageBitmap); the popup and options pages get DOM too.
+    "lib": ["ES2022", "DOM", "DOM.Iterable", "WebWorker"],
+    "types": ["chrome", "node"],
+    "noEmit": true
+  },
+  "include": ["src", "scripts"]
+}
